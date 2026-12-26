@@ -68,8 +68,8 @@ const home=()=>`<section class="bleed light biofold">
 <div><div class="kicker">presently.io &nbsp; / &nbsp; Selected beta</div>
 <h2 id="presently-title">I wanted a PowerPoint that could talk to me.</h2>
 <p>I had a stack of industry reports and two tired eyes. So I built presently.io. A Claude skill turns research into slides and speaker notes. A Mac app reads the notes aloud as the slides advance.</p>
-<a class="pill" href="presently/index.html">Explore presently.io ↗</a>
-<a class="wait" href="presently/index.html#access">Join the waitlist</a></div>
+<a class="pill" href="https://presently.albusakash.com/">Explore presently.io ↗</a>
+<a class="wait" href="https://presently.albusakash.com/#access">Join the waitlist</a></div>
 <img loading="lazy" src="presently/listener.png" alt="A researcher listens to a stack of reports through yellow headphones.">
 </section>
 <section class="kitblock">
@@ -133,7 +133,7 @@ ${section('Tools I build',[
 ['Token Linker & Token Binder','Two Figma plugins connect primitive and semantic tokens, bind them to layers and verify the results.'],
 ['UX Auditor','A Claude skill turns interviews, screenshots and feedback into an audit plan, findings and a written report.'],
 ['Theme Converter','One AI agent converts Figma pages across themes and screen sizes. Two agents review the changes, with human approval at each step.'],
-['presently.io','I built Deck Creator for Claude and Slide Narrator for Mac so I could listen to my research. Already have slides with speaker notes? The player works offline after setup. <a href="presently/index.html">Explore presently.io ↗</a> · <a href="presently/index.html#access">Join the waitlist</a>'],
+['presently.io','I built Deck Creator for Claude and Slide Narrator for Mac so I could listen to my research. Already have slides with speaker notes? The player works offline after setup. <a href="https://presently.albusakash.com/">Explore presently.io ↗</a> · <a href="https://presently.albusakash.com/#access">Join the waitlist</a>'],
 ['Credit Card Statement Collator','A web app combines statements from multiple cards into a single ledger and applies rules for refunds and bill payments.']])}
 <div id="credentials"></div>
 ${section('Education',[
