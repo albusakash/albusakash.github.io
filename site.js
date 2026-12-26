@@ -33,9 +33,11 @@ const skills=[
 let cat='All',type='All',slide=0;
 const btn=(page,title,c='')=>`<button class="${c}" data-page="${page}">${title}</button>`;
 const mail='<a href="mailto:me@albusakash.com">me@albusakash.com ↗</a>';
+const linkedIn='<a aria-label="Akash Gupta on LinkedIn" title="LinkedIn" target="_blank" rel="noopener" href="https://www.linkedin.com/in/albusakash/"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#0a66c2"/><circle cx="5.5" cy="6" r="1.8" fill="white"/><path fill="white" d="M4 9h3v11H4zm5 0h3v1.5Q13 8.7 16 8.7Q20 8.7 20 14v6h-3v-6q0-2.4-2-2.4t-2.7 2.6V20H9z"/></svg></a>';
+const callback='<button data-callback class="callback" aria-haspopup="dialog"><img alt="" src="assets/callback.png" width="146" height="34">Request a callback ↗</button>';
 const art=s=>`<span class="art"><img alt="" src="${packages[s[0]].poster}"></span>`;
 const card=s=>btn(s[0],art(s)+`<span class="tags"><span>${s[2]}</span><span>${s[3]} skill</span></span><span class="hook">${s[4]}</span>`,'tile');
-const resumeLink='<a class="pill" data-resume href="assets/Akash-Gupta-2027.pdf" download="Akash Gupta - Principal Product Designer - 2027.pdf">Download résumé ↓</a>',portraitSrc='assets/akash.jpg';
+const resumeLink='<a class="pill" data-resume href="assets/Akash-Gupta-2027.pdf?v=2" download="Akash Gupta - Principal Product Designer - 2027.pdf">Download résumé ↓</a>',portraitSrc='assets/akash.jpg';
 const home=()=>`<section class="bleed light biofold">
 <div class="portrait"><img src="${portraitSrc}" alt="Akash Gupta"><i class="stamp"></i></div>
 <div><h2>Hey, I’m Akash.</h2>
@@ -62,6 +64,14 @@ const home=()=>`<section class="bleed light biofold">
 <figure class="speed"><span>Demo preparation</span><div><del>Days</del> <b>→</b> Minutes</div><span>Figma · Table &amp; Component Generator</span></figure>
 </div>
 </section>
+<section class="bleed light presently-feature" aria-labelledby="presently-title">
+<div><div class="kicker">presently.io &nbsp; / &nbsp; Selected beta</div>
+<h2 id="presently-title">I wanted a PowerPoint that could talk to me.</h2>
+<p>I had a stack of industry reports and two tired eyes. So I built presently.io. A Claude skill turns research into slides and speaker notes. A Mac app reads the notes aloud as the slides advance.</p>
+<a class="pill" href="presently/index.html">Explore presently.io ↗</a>
+<a class="wait" href="presently/index.html#access">Join the waitlist</a></div>
+<img loading="lazy" src="presently/listener.png" alt="A researcher listens to a stack of reports through yellow headphones.">
+</section>
 <section class="kitblock">
 <div class="kicker"><i class="stamp"></i> The Toolkit</div>
 <h2>Be as productive as me.</h2>
@@ -69,9 +79,9 @@ const home=()=>`<section class="bleed light biofold">
 <div class="grid">${[skills[3],skills[4],skills[0]].map(card).join('')}</div></section>
 <section class="bleed light spread"><div><div class="label">From my sketchbook</div><h2 class="display">What is design, really?</h2><p>I made this illustrated essay to answer a question I kept coming back to. What happens when something looks beautiful but doesn’t work?</p><div class="pager"><button data-step="-1" aria-label="Previous panel">←</button><span aria-live="polite" id="agcount"></span><button data-step="1" aria-label="Next panel">→</button></div></div><figure class="comic"><img alt="What is design, really? Illustrated essay" src="assets/design.webp"></figure></section>
 <section class="bleed yellow"><div><h2>The professional stuff.</h2><p>12+ years of work in two pages.</p></div>${resumeLink}</section>
-<section class="reach"><div class="kicker"><i class="stamp"></i> Get in touch</div><h2>What are you building?</h2><p>If you’re working on something complicated, I’d love to hear about it.</p><div class="channels">${mail}<a href="tel:+919681988824">+91 96819 88824 ↗</a></div></section>
+<section class="reach"><div class="kicker"><i class="stamp"></i> Get in touch</div><h2>What are you building?</h2><p>If you’re working on something complicated, I’d love to hear about it.</p><div class="channels">${mail}${callback}</div></section>
 `;
-const section=(heading,rows)=>`<section class="block bio"><h2>${heading}</h2><div>${heading==="Tools I build"?'<div class="skillpair">'+[skills[3],skills[4]].map(x=>btn(x[0],art(x)+x[1]+" →")).join("")+"</div>":""}${rows.map(([title,desc])=>`<div class="entry"><div class="project"><h3>${title}</h3>${heading==="Tools I build"?'<span class="soon">Coming soon</span>':""}</div><p>${desc}</p></div>`).join('')}</div></section>`;
+const section=(heading,rows)=>`<section class="block bio"><h2>${heading}</h2><div>${heading==="Tools I build"?'<div class="skillpair">'+[skills[3],skills[4]].map(x=>btn(x[0],art(x)+x[1]+" →")).join("")+"</div>":""}${rows.map(([title,desc])=>`<div class="entry"><div class="project"><h3>${title}</h3>${title==="presently.io"?'<span class="soon">Selected beta</span>':heading==="Tools I build"?'<span class="soon">Coming soon</span>':""}</div><p>${desc}</p></div>`).join('')}</div></section>`;
 const about=()=>`<section class="lead"><div class="profile"><div><div class="label">About / Akash Gupta</div><h1 class="display">Designer &amp; maker.</h1><p>I’m Akash Gupta, Principal Product Designer at Elucidata. I’ve spent 12+ years working across design and business, including 8+ in product design across life sciences, pharma, biotech, AI, enterprise SaaS, ERP and fintech.</p><p>I work from first principles. I like asking founders and engineers how a system works, then building with the people who use it. I mentor early-career designers and experiment with Claude and ChatGPT to see which parts of our work we can automate.</p>
 <div class="actions">${resumeLink}${mail}</div></div>
 <figure><img alt="Akash Gupta" src="${portraitSrc}"><figcaption>AKASH GUPTA</figcaption></figure></div><div class="stats"><span><strong>12+</strong>Years of experience</span><span><strong>13+</strong>Research products on Polly</span><span><strong>80+</strong>Component sets</span></div></section>
@@ -123,7 +133,7 @@ ${section('Tools I build',[
 ['Token Linker & Token Binder','Two Figma plugins connect primitive and semantic tokens, bind them to layers and verify the results.'],
 ['UX Auditor','A Claude skill turns interviews, screenshots and feedback into an audit plan, findings and a written report.'],
 ['Theme Converter','One AI agent converts Figma pages across themes and screen sizes. Two agents review the changes, with human approval at each step.'],
-['presently.io','An offline Mac app turns a deck into a narrated talk with a script, captions and automatic slide changes. The Kokoro voice model runs on the device. I also built a deck creation skill and per-person licensing.'],
+['presently.io','I built Deck Creator for Claude and Slide Narrator for Mac so I could listen to my research. Already have slides with speaker notes? The player works offline after setup. <a href="presently/index.html">Explore presently.io ↗</a> · <a href="presently/index.html#access">Join the waitlist</a>'],
 ['Credit Card Statement Collator','A web app combines statements from multiple cards into a single ledger and applies rules for refunds and bill payments.']])}
 <div id="credentials"></div>
 ${section('Education',[
@@ -142,7 +152,7 @@ ${section('Skills',[
 ['Software','Claude, Figma, Claude Code, Codex, Webflow, Figma Weave, Google AI Studio, Zapier, Notion, Google Analytics, ChatGPT, Hotjar, Mixpanel, Miro, GitHub, Lovable, Bolt, Midjourney, LM Studio, Photoshop, Illustrator and Premiere Pro.'],
 ['Languages','English, Hindi and Bengali.'],
 ['Interests','Startups, technology, philosophy, running and reading.']])}
-<div class="bar">${resumeLink}${btn('Toolkit','Explore my toolkit →','textlink')}LinkedIn<button data-jump="header">Back to top ↑</button></div>
+<div class="bar">${resumeLink}${btn('Toolkit','Explore my toolkit →','textlink')}${linkedIn}<button data-jump="header">Back to top ↑</button></div>
 `;
 const select=(key,title,i,val)=>`<select data-filter="${key}" aria-label="${title}">${['All',...new Set(skills.map(s=>s[i]))].map(v=>`<option value="${v}" ${v===val?'selected':''}>${v==='All'?title:v}</option>`).join('')}</select>`;
 const toolkit=()=>`<section class="lead"><div class="label">Five downloadable AI skills</div><h1 class="display">Toolkit</h1><p>Small tools I built for problems I kept running into. Pick a question that sounds familiar.</p></section><div class="filters">${select('cat','All categories',2,cat)}${select('type','All types',3,type)}<button data-clear>Reset</button><span class="note" aria-live="polite" id="total"></span></div><section class="grid" style="padding-bottom:52px"></section>`;
@@ -263,7 +273,7 @@ function go(page,scroll=true){
  showcase.hidden=page!=='Home';
  site.querySelectorAll('header nav [data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===current);if(b.dataset.page===current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  site.querySelector('main').innerHTML=s?detail(s):page==='Home'?home():page==='About'?about():toolkit();
- site.querySelector('footer').innerHTML=`${page==='Home'?'<button data-jump="header">Back to top ↑</button>':mail+'<a href="tel:+919681988824">+91 96819 88824</a>'}<nav><a href="https://www.linkedin.com/in/albusakash/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/albusakash" target="_blank" rel="noopener">GitHub ↗</a></nav>`;
+ site.querySelector('footer').innerHTML=`${page==='Home'?'<button data-jump="header">Back to top ↑</button>':mail+callback}<nav>${linkedIn}</nav>`;
  sync();
  if(s)site.querySelector('pre').textContent=packages[s[0]].banner;
  if(page==='Toolkit')filtered();
@@ -275,7 +285,28 @@ function popup(content){
  modal.querySelector('.close').onclick=()=>modal.close();
  if(!modal.open)modal.showModal();
 }
+function requestCall(){
+ modal.setAttribute('aria-label','Request a callback');
+ popup(`<h2>Let’s talk.</h2><p>Leave your number and I’ll call you. I have no interest in spamming you.</p>
+ <form class="callform"><label for="phone">Your phone number, including country code</label>
+ <input id="phone" type="tel" autocomplete="tel" required maxlength="28" inputmode="tel" placeholder="+91 …">
+ <button class="pill" type="submit">Open email to request a call ↗</button>
+ <p class="note">Send the draft to me@albusakash.com to finish your request. Your email app will include your sender address.</p></form>
+ <div class="socials">Or reach out via socials ${linkedIn}</div>`);
+ const field=modal.querySelector('#phone');
+ field.focus();
+ field.oninput=()=>field.setCustomValidity('');
+ modal.querySelector('form').onsubmit=e=>{
+ e.preventDefault();
+ const number=field.value.trim().replace(/[(). -]/g,'');
+ if(!/^\+?[0-9]{7,15}$/.test(number)){
+ field.setCustomValidity('Enter a phone number with 7 to 15 digits.');field.reportValidity();return;
+ }
+ location.href='mailto:me@albusakash.com?subject=Callback%20request&body='+encodeURIComponent('Hi Akash, please call me at '+number+'.');
+ };
+}
 function subscribe(id){
+ modal.setAttribute('aria-label','Download a skill');
  const skill=skills.find(s=>s[0]===id);
  popup('<h2>Request '+skill[1]+'</h2><p>Send me an email and I’ll reply with the ZIP. If you’d like updates about new skills, tick the box to include that in your message.</p><label><input type="checkbox">Send me occasional Toolkit updates, too. I can unsubscribe by replying.</label><a class="pill">Open email app ↗</a><p class="note">Or email me@albusakash.com. Nothing is sent until you send the email.</p>');
  const box=modal.querySelector('input'),link=modal.querySelector('a');
@@ -288,6 +319,7 @@ modal.onclose=()=>modal.replaceChildren();
 site.onclick=e=>{
  const el=e.target.closest('button');if(!el)return;
  const d=el.dataset;
+ if('callback' in d)requestCall();
  if('move' in d){stopped=!stopped;sync()}
  if(d.frame!==undefined){fresh=false;setFrame(Number(d.frame));run()}
  if(d.jump){const node=site.querySelector(d.jump==='footer'&&site.querySelector('.reach')?'.reach':d.jump);node.scrollIntoView({behavior:motionPref.matches?'instant':'smooth'})}

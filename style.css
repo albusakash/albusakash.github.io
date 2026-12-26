@@ -309,3 +309,19 @@ body{margin:0}
 #akstudio .cvmenu{gap:0 15px;font-size:14px}
 }
 @container(max-width:355px){#akstudio .site header nav{font-size:12px}#akstudio .site .heroacts{gap:6px}}
+
+#akstudio .presently-feature{--paper:#bce4f4;--ink:#142344;--soft:#142344;--accent:#142344;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4cqw}
+#akstudio .presently-feature h2{font:normal 5.1cqw/1.02 "Bodoni 72","Times New Roman",serif;letter-spacing:-.045em}
+#akstudio .presently-feature p{max-width:45ch;margin:24px 0}
+#akstudio .presently-feature img{display:block;width:100%}
+#akstudio .presently-feature .pill{background:#60e5af;color:#142344;border:2px solid;border-radius:28px;box-shadow:2px 3px #142344}
+#akstudio .presently-feature .pill:hover{background:#ff609f}
+#akstudio .presently-feature .wait{display:inline-block;margin:16px 0 0 16px;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){#akstudio .presently-feature{grid-template-columns:1fr;gap:32px}#akstudio .presently-feature h2{font-size:9cqw}#akstudio .presently-feature img{max-width:500px;margin:auto}}
+
+#akstudio .callback{flex-wrap:wrap;gap:6px 12px;font-size:15px;min-height:48px;text-decoration:underline;text-underline-offset:4px}
+#akstudio .callback img{filter:brightness(0) invert(1);max-width:40%;object-fit:contain}
+#akstudio .pale .callback img{filter:brightness(0)}
+#akstudio .callform label{display:block;font-size:14px}
+#akstudio .callform input{display:block;width:100%;background:white;border:1px solid #786980;padding:12px;border-radius:6px;font-size:17px;cursor:text;margin-top:8px}
+#akstudio .socials{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);font-size:15px}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Turn research into narrated PowerPoint presentations with Deck Creator for Claude and Slide Narrator for Mac. Join the presently.io selected beta waitlist.">
+<title>presently.io — Listen to your research</title>
+<link rel="stylesheet" href="style.css">
+<body id="top">
+<div class="blue">
+<header class="wrap">
+<a class="logo" href="#top" aria-label="presently.io"><span>p</span>r<span>e</span>s<span>e</span>ntl<span>y</span>.io</a>
+<nav><a href="#how">How it works</a><a href="#ideas">Ideas</a><a href="#story">The story</a><a href="#faq">FAQ</a><a class="outline" href="#access">Join the waitlist ↗</a></nav>
+</header>
+<section class="hero wrap">
+<div><small>presently.io is in selected beta</small>
+<h1>You asked a very<br>specific question.<br>Now you have a<br><em>very long report.</em></h1>
+<p>Turn your research into a narrated PowerPoint presentation. Follow the slides on your Mac or close your eyes and listen.</p>
+<a class="button" href="#access">Join the waitlist <b>↗</b></a>
+</div>
+<figure><span class="sun"></span><img src="listener.png" alt="A researcher leans back in headphones as pages from a towering pile of reports fly towards him."></figure>
+</section></div>
+<main>
+<section class="wrap band" id="how">
+<small>How it works</small>
+<h2>From your question to your headphones.</h2>
+<div class="steps">
+<article><h3>Research</h3><p>Bring your findings or ask Claude to investigate a question you can’t find a good video about.</p></article>
+<article><h3>Structure</h3><p>Deck Creator, a skill for Claude, turns the material into PowerPoint slides with a script in the speaker notes.</p></article>
+<article><h3>Experience</h3><p>Prepare your deck in Slide Narrator on Mac. Press Space to hear the notes as the slides advance.</p></article>
+<article><h3>Revisit</h3><p>Resume a talk from your library. Slow down the tricky bits or replay a slide.</p></article>
+</div>
+<div class="aside"><p>Already have a PowerPoint deck with speaker notes? You can go straight to Slide Narrator.</p>
+<button id="toy" aria-haspopup="dialog" aria-label="Discover what a toy Triceratops has to do with presently.io"><img src="toys.png" alt=""></button></div>
+</section>
+<section id="ideas"><div class="wrap band split">
+<img class="lunch" src="lunch.png" alt="The researcher fits a lesson into his lunch break, burger in hand." loading="lazy">
+<div><small>Try a question</small>
+<h2>“Teach me before I finish this burger.”</h2>
+<div class="choices"><button aria-pressed="true">Lunch break</button><button aria-pressed="false">IPO filing</button><button aria-pressed="false">Team review</button></div>
+<p id="prompt" aria-live="polite">I have a meeting about MCP at six. Give me a five-minute talk on how it works. Show me one way an AI assistant could use it to check my calendar.</p>
+<button id="copy">Copy Deck Creator prompt</button></div>
+</div></section>
+<section id="story"><div class="wrap band split">
+<div><small>Why I built presently.io</small><h2>“I just wanted a PPT that could talk to me.”</h2></div>
+<div><p>I was reading an IPO prospectus. Everyone covering the company seemed to have a different question from mine. So I built a skill to check the numbers I cared about.</p>
+<p>It worked. Soon I had more research than I could comfortably read in a day. My eyes hurt, I didn’t own a printer, and the last thing I wanted was to upload everything to another service.</p>
+<p>Then I remembered the little box under every PowerPoint slide. What if I put the explanation in the speaker notes and let my Mac read it to me?</p><strong>Akash Gupta</strong></div>
+</div></section>
+<section id="faq" class="wrap band split">
+<h2>A few questions.</h2>
+<div>
+<details><summary>What stays on my Mac?</summary><p>Slide Narrator prepares and plays your deck locally after setup. The slides, captions and audio stay on your Mac. Deck Creator runs online with Claude. For private material, you can write the notes yourself and use just the local player.</p></details>
+<details><summary>Can I open a report directly?</summary><p>The player takes a PowerPoint file with speaker notes. To turn research into a deck first, use the companion Claude skill or make your own slides.</p></details>
+<details><summary>What do I need?</summary><p>A Mac running macOS 13 or later, LibreOffice, about 1 GB of disk space and an internet connection for setup. Presentations play in your browser.</p></details>
+<details><summary>Can I choose the voice?</summary><p>Yes. There are eleven English voices with American and British accents. Choose a voice in settings and adjust playback speed while listening.</p></details>
+</div></section>
+<section class="blue" id="access"><div class="wrap band"><img width="240" style="max-width:60%" alt="" src="mail.png">
+<h2>presently.io is in selected beta.</h2>
+<p>Send me an email to join the waitlist. If you like, tell me what you’re researching.</p>
+<a class="button" href="mailto:albusakash@gmail.com?subject=Join%20the%20presently.io%20waitlist&amp;body=Hi%20Akash%2C%0A%0APlease%20add%20me%20to%20the%20presently.io%20waitlist.%0A">Join the waitlist <b>↗</b></a>
+<p class="email">Or write to <a href="mailto:albusakash@gmail.com">albusakash@gmail.com</a></p></div></section>
+</main>
+<footer class="wrap"><a href="https://albusakash.com/">© 2026 Akash Gupta ↗</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="surprise"><form method="dialog"><button aria-label="Close">×</button></form>
+<img src="toys.png" alt="Toy Triceratops and wooden blocks">
+<small>Express</small><h2>Why three horns?</h2>
+<p>I tried making a talk about Triceratops for a child. The first version looked like a corporate deck. So I turned it into an illustrated picture book, with a story to listen to.</p>
+<p>Try asking Deck Creator to explain something your child just asked you. Who invented the eraser? Give it their age and ask for a short story with pictures. Then press play together.</p>
+</dialog>
+<script>
+const promptText=document.querySelector('#prompt'),copy=document.querySelector('#copy')
+const prompts=[promptText.textContent,'Make a short presentation from this prospectus. Where does the company earn its revenue? Show how the mix has changed and cite the page behind each figure.','Turn this marketing report into a briefing for my team. Start with the biggest change since last month. End with two questions we should discuss.']
+const choices=document.querySelectorAll('.choices button')
+choices.forEach((btn,i)=>btn.onclick=()=>{
+ choices.forEach(item=>item.setAttribute('aria-pressed',item===btn))
+ promptText.textContent=prompts[i]
+ copy.textContent='Copy Deck Creator prompt'
+})
+copy.onclick=async()=>{
+ try{await navigator.clipboard.writeText(promptText.textContent);copy.textContent='Copied. Paste into Claude with Deck Creator.'}
+ catch{window.getSelection().selectAllChildren(promptText);copy.textContent='Text selected. Use your device’s Copy command.'}
+}
+
+const dialog=document.querySelector('dialog')
+document.querySelector('#toy').onclick=()=>dialog.showModal()
+dialog.onclick=e=>{if(e.target===dialog && !dialog.matches(':hover'))dialog.close()}
+</script>
+</body></html>
