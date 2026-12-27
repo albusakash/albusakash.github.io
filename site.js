@@ -32,12 +32,23 @@ const skills=[
 ];
 let cat='All',type='All',slide=0;
 const btn=(page,title,c='')=>`<button class="${c}" data-page="${page}">${title}</button>`;
-const mail='<a href="mailto:me@albusakash.com">me@albusakash.com ↗</a>';
+const contactIcon=path=>`<svg class="contact-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>`;
+const mail=`<a class="mail-link" href="mailto:me@albusakash.com">${contactIcon('M2 5h20v14H2z M2 6l10 7L22 6')}me@albusakash.com</a>`;
 const linkedIn='<a aria-label="Akash Gupta on LinkedIn" title="LinkedIn" target="_blank" rel="noopener" href="https://www.linkedin.com/in/albusakash/"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#0a66c2"/><circle cx="5.5" cy="6" r="1.8" fill="white"/><path fill="white" d="M4 9h3v11H4zm5 0h3v1.5Q13 8.7 16 8.7Q20 8.7 20 14v6h-3v-6q0-2.4-2-2.4t-2.7 2.6V20H9z"/></svg></a>';
-const callback='<button data-callback class="callback" aria-haspopup="dialog"><img alt="" src="assets/callback.png" width="146" height="34">Request a callback ↗</button>';
+const callback=`<button data-callback class="callback" aria-haspopup="dialog" aria-label="Request a callback">${contactIcon('M4 3h4l2 5-2.6 2.2a16 16 0 0 0 6.4 6.4L16 14l5 2v4c0 1-1 2-2 2A19 19 0 0 1 2 5c0-1 1-2 2-2Z')}<span aria-hidden="true">+91 ••••• •••••</span><u>Request a callback ↗</u></button>`;
 const art=s=>`<span class="art"><img alt="" src="${packages[s[0]].poster}"></span>`;
 const card=s=>btn(s[0],art(s)+`<span class="tags"><span>${s[2]}</span><span>${s[3]} skill</span></span><span class="hook">${s[4]}</span>`,'tile');
 const resumeLink='<a class="pill" data-resume href="assets/Akash-Gupta-2027.pdf?v=2" download="Akash Gupta - Principal Product Designer - 2027.pdf">Download résumé ↓</a>',portraitSrc='assets/akash.jpg';
+const productCards=`<div class="product-pair">
+<a class="product-card ocr-card" href="https://ocr.albusakash.com/">
+<span class="chat-sample" aria-hidden="true"><span><img class="mini-receipt" src="assets/ocr-receipt.jpg" alt="">Receipt.jpg</span><span><img src="assets/ocr-bro.png" alt="">Mill Yard Bakery<br>Total &nbsp; £13.50</span></span>
+<strong>OCR Bro</strong><span>Send a screenshot in your chat. Get the text back with line breaks intact, ready to copy.</span>
+<b>Get the setup guide ↗</b></a>
+<a class="product-card deck-card" href="https://presently.albusakash.com/">
+<span class="chat-sample" aria-hidden="true"><span>Can I listen to this report?</span><span><img src="presently/listener.png" alt="">Narrated PowerPoint<br><i>▶ &nbsp; ▂▅▇▃▂▆▃▅▂▃</i></span></span>
+<strong>presently.io</strong><span>Turn research into a PowerPoint with Claude. Listen on your Mac as the slides advance.</span>
+<b>Explore the beta ↗</b></a>
+</div>`;
 const home=()=>`<section class="bleed light biofold">
 <div class="portrait"><img src="${portraitSrc}" alt="Akash Gupta"><i class="stamp"></i></div>
 <div><h2>Hey, I’m Akash.</h2>
@@ -75,8 +86,8 @@ const home=()=>`<section class="bleed light biofold">
 <section class="kitblock">
 <div class="kicker"><i class="stamp"></i> The Toolkit</div>
 <h2>Be as productive as me.</h2>
-<div class="bar"><p>Or at least steal the tools that make me look productive.</p><button class="textlink" data-page="Toolkit">Explore all five skills ↗</button></div>
-<div class="grid">${[skills[3],skills[4],skills[0]].map(card).join('')}</div></section>
+<div class="bar"><p>Or at least steal the tools that make me look productive.</p><button class="textlink" data-page="Toolkit">Explore the full toolkit ↗</button></div>
+${productCards}<div class="grid">${[skills[3],skills[4],skills[0]].map(card).join('')}</div></section>
 <section class="bleed light spread"><div><div class="label">From my sketchbook</div><h2 class="display">What is design, really?</h2><p>I made this illustrated essay to answer a question I kept coming back to. What happens when something looks beautiful but doesn’t work?</p><div class="pager"><button data-step="-1" aria-label="Previous panel">←</button><span aria-live="polite" id="agcount"></span><button data-step="1" aria-label="Next panel">→</button></div></div><figure class="comic"><img alt="What is design, really? Illustrated essay" src="assets/design.webp"></figure></section>
 <section class="bleed yellow"><div><h2>The professional stuff.</h2><p>12+ years of work in two pages.</p></div>${resumeLink}</section>
 <section class="reach"><div class="kicker"><i class="stamp"></i> Get in touch</div><h2>What are you building?</h2><p>If you’re working on something complicated, I’d love to hear about it.</p><div class="channels">${mail}${callback}</div></section>
@@ -133,6 +144,7 @@ ${section('Tools I build',[
 ['Token Linker & Token Binder','Two Figma plugins connect primitive and semantic tokens, bind them to layers and verify the results.'],
 ['UX Auditor','A Claude skill turns interviews, screenshots and feedback into an audit plan, findings and a written report.'],
 ['Theme Converter','One AI agent converts Figma pages across themes and screen sizes. Two agents review the changes, with human approval at each step.'],
+['OCR Bro','I built a workflow that turns photos and screenshots into text in the same chat. <a href="https://ocr.albusakash.com/">Explore OCR Bro ↗</a>'],
 ['presently.io','I built Deck Creator for Claude and Slide Narrator for Mac so I could listen to my research. Already have slides with speaker notes? The player works offline after setup. <a href="https://presently.albusakash.com/">Explore presently.io ↗</a> · <a href="https://presently.albusakash.com/#access">Join the waitlist</a>'],
 ['Credit Card Statement Collator','A web app combines statements from multiple cards into a single ledger and applies rules for refunds and bill payments.']])}
 <div id="credentials"></div>
@@ -155,7 +167,7 @@ ${section('Skills',[
 <div class="bar">${resumeLink}${btn('Toolkit','Explore my toolkit →','textlink')}${linkedIn}<button data-jump="header">Back to top ↑</button></div>
 `;
 const select=(key,title,i,val)=>`<select data-filter="${key}" aria-label="${title}">${['All',...new Set(skills.map(s=>s[i]))].map(v=>`<option value="${v}" ${v===val?'selected':''}>${v==='All'?title:v}</option>`).join('')}</select>`;
-const toolkit=()=>`<section class="lead"><div class="label">Five downloadable AI skills</div><h1 class="display">Toolkit</h1><p>Small tools I built for problems I kept running into. Pick a question that sounds familiar.</p></section><div class="filters">${select('cat','All categories',2,cat)}${select('type','All types',3,type)}<button data-clear>Reset</button><span class="note" aria-live="polite" id="total"></span></div><section class="grid" style="padding-bottom:52px"></section>`;
+const toolkit=()=>`<section class="lead"><div class="label">Two tools &amp; five AI skills</div><h1 class="display">Toolkit</h1><p>Small tools I built for problems I kept running into. Pick a question that sounds familiar.</p></section>${productCards}<h2 class="label skill-heading">Downloadable AI skills</h2><div class="filters">${select('cat','All categories',2,cat)}${select('type','All types',3,type)}<button data-clear>Reset</button><span class="note" aria-live="polite" id="total"></span></div><section class="grid" style="padding-bottom:52px"></section>`;
 function filtered(){
  const cards=skills.filter(s=>(cat==='All'||s[2]===cat)&&(type==='All'||s[3]===type));
  site.querySelector('#total').textContent=cards.length+' of 5';
